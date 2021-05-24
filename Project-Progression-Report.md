@@ -216,11 +216,13 @@ _Figure 10: Shows a heatmap of the results of significant genes found._
 For further analysis of the results and to isualize the if there was a difference in gene expression between the forelimb and backlimb samples, a PCA was preformed. The following lines of code were added in order to visualize the PCA.
 
 `vsd <- varianceStabilizingTransformation(dds, blind=FALSE)` Changes the dds results into PCA data.\
-plotPCA(vsd) Plots the result. The resulting PCA can be seen in figure 11 below. 
+`plotPCA(vsd)` Plots the result. The resulting PCA can be seen in figure 11 below. 
 
 <img src="https://user-images.githubusercontent.com/82031461/119362792-5f598b00-bcad-11eb-9d69-ba8ddecb1d30.png" alt="PCA" width="558" height="359">
 
 _Figure 11: Shows a PCA of the outcome of the fore samples._
 
 ### Biological Interpretation of the Results
-12 out of 101 genes were found in this data set to be of statistical signingicance. The 
+12 out of 101 genes were found in this data set to be of statistical signingicance. I will not discuss whether or not that is a good result as it exceeds my knowledge. However, the paper were able to identify more genes than so. The reasons for this could vary. One reasion is most likely that this project only has operated on a part of the data used in the report, which could cause some differences in the results. We have most likely not either gone through the exact same steps computing the results and may have interpreted results differently, even though I have tried to adjust the procedure according to the given instructions in the paper. 
+
+Looking closer at the heatmap (figure 10) we see that there is one gene in particular which stands out. That is the _TBX4-gene_ whichseems to be downregulated in the forelimbs while up-regulated in the 
