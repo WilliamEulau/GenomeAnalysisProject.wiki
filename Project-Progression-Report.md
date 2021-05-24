@@ -160,8 +160,23 @@ Since the output was a transcript file and not yet a protein sequence, an online
 
 Just like EMBOSS transeq, [eggNOG-mapper](http://eggnog-mapper.embl.de/) was available and run online. Here, the newly obltained protein fasta file was imputted and since the taxonomic scope did not include the organism, the option of _Eukaryota - 2759_ was choosen in its place. The analysis then proceeded and an xlsx-file was outputted. This file contained a lot of information such as a protein name and description, GO terms and KEGG pathways. An extract from the file can be seen in figure 9 below. In total, 184 entries were found. 
 
-<img src="https://user-images.githubusercontent.com/82031461/119344519-0f23fe00-bc98-11eb-8a05-035e67db36a5.png" alt="Genome Quality Control" width="800" height="600">
+<img src="https://user-images.githubusercontent.com/82031461/119344519-0f23fe00-bc98-11eb-8a05-035e67db36a5.png" alt="Genome Quality Control" width="800" height="438">
 
 _Figure 9: Shows an extract of the resulting xlsx-file outputted from eggNOG-mapper._
  
 ## Gene Expression Analysis
+For the final step of this project, and expression analysis was preformed where the results would show if the genes are expressed differently btween different samples. To start, a software called _HTSeq_ was used. This software counts how many reads that corresponds to each gene. The reads used in this step of the analysis were chosen by looking at the samples from the paper, with [data available at NCBI](https://www.ncbi.nlm.nih.gov/Traces/study/?acc=SRP051253&o=acc_s%3Aa). A total of four different samples were used and put through the HTSeq software. These were: 
+* `SRR1719014` (Forelimb)
+* `SRR1719015` (Forelimb)
+* `SRR1719016` (Hindlimb)
+* `SRR1719017` (Hindlimb)
+All of these samples were from the same developmental stage (CS15). Note that there were two samples for forelimb and hindlimb respective. This was in order to be able to identify differences in expression between the different limb types. 
+
+HTSeq using was run by first loading the two modules `bioinfo-tools` and `htseq`. Two _cores_ were allocated for two hours each and the following script was executed. 
+
+`/sw/bioinfo/htseq/0.12.4/snowy/bin/htseq-count --idattr=gene /home/wieu5176/genome_analysis/genome-analysis-project/03_alignment/star_alignment_outfilesel4_SRR1719014Aligned.out.sam /home/wieu5176/genome_analysis/genome-analysis-project/06_functional_annotation/extracted_4.gff > htseq_outfile_forelimbs_SRR1719014`
+`/sw/bioinfo/htseq/0.12.4/snowy/bin/htseq-count --idattr=gene /home/wieu5176/genome_analysis/genome-analysis-project/03_alignment/star_alignment_outfilesel4_SRR1719015Aligned.out.sam /home/wieu5176/genome_analysis/genome-analysis-project/06_functional_annotation/extracted_4.gff > htseq_outfile_forelimbs_SRR1719015`
+`/sw/bioinfo/htseq/0.12.4/snowy/bin/htseq-count --idattr=gene /home/wieu5176/genome_analysis/genome-analysis-project/03_alignment/star_alignment_outfilesel4_SRR1719016Aligned.out.sam /home/wieu5176/genome_analysis/genome-analysis-project/06_functional_annotation/extracted_4.gff > htseq_outfile_hindlimbs_SRR1719016`
+`/sw/bioinfo/htseq/0.12.4/snowy/bin/htseq-count --idattr=gene /home/wieu5176/genome_analysis/genome-analysis-project/03_alignment/star_alignment_outfilesel4_SRR1719017Aligned.out.sam /home/wieu5176/genome_analysis/genome-analysis-project/06_functional_annotation/extracted_4.gff > htseq_outfile_hindlimbs_SRR1719017`
+
+`--idattr` speifies what is supposed to be counted as a feature, in this case genes. The SAM-files created above during the alignment were used and matched against the annotated genome. The script created four output files (one for each sample) whcih were then downloaded for further analysis in _R_. 
