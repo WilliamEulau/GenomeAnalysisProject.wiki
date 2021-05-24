@@ -157,4 +157,11 @@ The functional annotation was preformed using a program called _eggNOG-Mapper_. 
 The -w flag specifies the what transcriptfile will be outputted, -g specifies what assembled genome will be used (`sel4_NW_015503979.fna`)and what feature file the sequences are based on (`extracted_4.gff`). 
 
 Since the output was a transcript file and not yet a protein sequence, an online software called [EMBOSS transeq](https://www.ebi.ac.uk/Tools/st/emboss_transeq/) was used. This tool had a couple of settings where the options "_6 (All six frames)_" and "_Standard Code_" were choosen. This outputted a protein fasta sequence which could be analyzed using eggNOG-mapper. 
+
+Just like EMBOSS transeq, [eggNOG-mapper](http://eggnog-mapper.embl.de/) was available and run online. Here, the newly obltained protein fasta file was imputted and since the taxonomic scope did not include the organism, the option of _Eukaryota - 2759_ was choosen in its place. The analysis then proceeded and an xlsx-file was outputted. This file contained a lot of information such as a protein name and description, GO terms and KEGG pathways. An extract from the file can be seen in figure 9 below. In total, 184 entries were found. 
+
+<img src="https://user-images.githubusercontent.com/82031461/119344519-0f23fe00-bc98-11eb-8a05-035e67db36a5.png" alt="Genome Quality Control" width="800" height="600">
+
+_Figure 9: Shows an extract of the resulting xlsx-file outputted from eggNOG-mapper._
+ 
 ## Gene Expression Analysis
