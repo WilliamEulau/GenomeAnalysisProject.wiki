@@ -165,11 +165,13 @@ Just like EMBOSS transeq, [eggNOG-mapper](http://eggnog-mapper.embl.de/) was ava
 _Figure 9: Shows an extract of the resulting xlsx-file outputted from eggNOG-mapper._
  
 ## Gene Expression Analysis
+### HTSeq
 For the final step of this project, and expression analysis was preformed where the results would show if the genes are expressed differently btween different samples. To start, a software called _HTSeq_ was used. This software counts how many reads that corresponds to each gene. The reads used in this step of the analysis were chosen by looking at the samples from the paper, with [data available at NCBI](https://www.ncbi.nlm.nih.gov/Traces/study/?acc=SRP051253&o=acc_s%3Aa). A total of four different samples were used and put through the HTSeq software. These were: 
 * `SRR1719014` (Forelimb)
 * `SRR1719015` (Forelimb)
 * `SRR1719016` (Hindlimb)
 * `SRR1719017` (Hindlimb)
+
 All of these samples were from the same developmental stage (CS15). Note that there were two samples for forelimb and hindlimb respective. This was in order to be able to identify differences in expression between the different limb types. 
 
 HTSeq using was run by first loading the two modules `bioinfo-tools` and `htseq`. Two _cores_ were allocated for two hours each and the following script was executed. 
@@ -180,3 +182,34 @@ HTSeq using was run by first loading the two modules `bioinfo-tools` and `htseq`
 `/sw/bioinfo/htseq/0.12.4/snowy/bin/htseq-count --idattr=gene /home/wieu5176/genome_analysis/genome-analysis-project/03_alignment/star_alignment_outfilesel4_SRR1719017Aligned.out.sam /home/wieu5176/genome_analysis/genome-analysis-project/06_functional_annotation/extracted_4.gff > htseq_outfile_hindlimbs_SRR1719017`
 
 `--idattr` speifies what is supposed to be counted as a feature, in this case genes. The SAM-files created above during the alignment were used and matched against the annotated genome. The script created four output files (one for each sample) whcih were then downloaded for further analysis in _R_. 
+
+### Analysis in R
+For the final part of the analysis, R was used and more specifically _R-studios_ in order to visualize the results. 
+Two packages were downloaded for this R-script. These were `pheatmap` and `DESeq2` where the first allows use of heatmaps in R and the second contains the software to be used for the differential expression analysis. 
+
+First, the link to the directory containing the input data was specified. 
+`HTSeqDirectory <- "C:/Users/willi/Documents/UU/Genomanalys/Project/htseq_output_files/"`
+
+Then a list was set up using the files in the directory `HTSeqFiles <- list.files(HTSeqDirectory)`, and lables given to each of the four files depending on the origin of the data (either "Hindlimb" or "Forelimb"). The script will differentiate the data using this line. `conditions <- c("Forelimb", "Forelimb", "Hindlimb", "Hindlimb")`.
+
+Then a table is created and prepared for data processing. able for the data processing and specifies the factor to be based on `condition`.\
+`sampleTable <- data.frame(sampleName = HTSeqFiles, fileName = HTSeqFiles, condition = conditions)`
+`sampleTable$conditions <- factor(sampleTable$condition)`
+
+Then the data structure is created for the analysis.\
+`ddsHTSeq <- DESeqDataSetFromHTSeqCount(sampleTable = sampleTable, directory = HTSeqDirectory, design = ~ condition)`
+
+`dds <- DESeq(ddsHTSeq)` executes the differential analysis.\
+`res <- results(dds)` stores the results in a viewable table containing all observed genes which can be observed using `res`.
+
+One of the table columns retrieved from the expression analysis is the p-value. In order to only identify statistically significant results the following line of code was implemented: `res_sign_pval <- subset(res,pvalue<0.05)` which removes all genes with a p-value greater than 0.05 (5%). 
+
+dds_log <- rlog(dds) preforms a regularization of the dds-data obtained which will make the results more easily distinguishable in a heatmap. \
+pheatmap(assay(dds_log[res_sign_pval@rownames], scale = 'row')) Presents a heatmap only containing the statistically significant matches in a regularized colorscheme. This resulted in a total of 12 genes which can be seen in figure 10 below
+
+<img src="https://user-images.githubusercontent.com/82031461/119360347-cd508300-bcaa-11eb-8557-b88f9b8ba494.png" alt="HTSeq Heatmap" width="574" height="471">
+
+_Figure 10: Shows a heatmap of the results of significant genes found._
+
+
+The output files from HTSeq were placed in a directory for use in R
