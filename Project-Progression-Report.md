@@ -85,7 +85,7 @@ _Figure 8: Shows a summary from the QUAST quality control of the genome assembly
 
 The right column in figure 8 called _graph_prefix.scafSeq_broken_ was created in the process by the software. was not used for further analysis but seems to be a division category broken down based of the number of Ns in the sequence. The plot presents that the largest contig consists of 15 897 bp and that the total length of the assembly is 22 151 752 bp and 57 071 499 bp if considering contigs smaller than 500 bp. The N50 value 1189 states that contigs above this lentgh can be used to assemble 50 % of the entire assembly. The major takeaway from this is hence that there are a lot of smaller contigs and preferably the value would have been bigger. This results does affect the reliability of the assembly.
 
-## Genome Alignment
+## RNA Alignment
 In this part of the project, the previosly trimmed RNA sequences were aligned to the assembled genome. This was in order to create two types of files called **SAM** (Sequence Alignment Map) and **BAM** (compressed binary version of SAM) respective.
 
 ### Alignment
@@ -130,9 +130,9 @@ This part of the project was quite uniqe in that way that I was never able to co
 
 One of the first things tried was to retrieve a new key. In order to run Braker a module named _GeneMark_ needs to be loaded. GeneMark will only run if there is a valid key file in the home directory while running. One measure was hence to try and download a new a key in hope of it being valid and the previoslu obtained key to be out dated. However, although it could have been the cas it did not seem to be and the new key (downloaded form [http://exon.gatech.edu](http://exon.gatech.edu/GeneMark/license_download.cgi)) did not do any major changes to the script outcome. 
 
-Another measure was to change the format of the BAM files. At first, the bamfiles was unsorted which after consulting with the teaching assistants seemed to be a problem. Hence, as described under **Genome Alignment**, the BAM format was specified as `BAM SortedByCoordinate`. However, this did not change the outcome either. The flag remained however as this seemed like a better way to produce the BAM-files and thus this step is implemented and presented under **Genome Alignment**. 
+Another measure was to change the format of the BAM files. At first, the bamfiles was unsorted which after consulting with the teaching assistants seemed to be a problem. Hence, as described under **RNA Alignment**, the BAM format was specified as `BAM SortedByCoordinate`. However, this did not change the outcome either. The flag remained however as this seemed like a better way to produce the BAM-files and thus this step is implemented and presented under **RNA Alignment**. 
 
-At this point, the quality of the assembly (presented above under **Genome Assembly**) was questioned. The reason was the number of small contigs which could have caused problem for the annotation. For this reason a reference genome came to be used instead of the produced assembly. This is refered to in the **Genome Alignment** part above since reference genomes came to be used instead while creating the genome index. 
+At this point, the quality of the assembly (presented above under **Genome Assembly**) was questioned. The reason was the number of small contigs which could have caused problem for the annotation. For this reason a reference genome came to be used instead of the produced assembly. This is refered to in the **RNA Alignment** part above since reference genomes came to be used instead while creating the genome index. 
 
 As a last measure I will discuss here, different versions of GeneMark were ran since many of the problems identified seemed to be connected to GeneMark. This did also turn out unsuccessful however and the idea was hence abandoned. 
 
