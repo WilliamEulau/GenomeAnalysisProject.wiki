@@ -204,12 +204,23 @@ Then the data structure is created for the analysis.\
 
 One of the table columns retrieved from the expression analysis is the p-value. In order to only identify statistically significant results the following line of code was implemented: `res_sign_pval <- subset(res,pvalue<0.05)` which removes all genes with a p-value greater than 0.05 (5%). 
 
-dds_log <- rlog(dds) preforms a regularization of the dds-data obtained which will make the results more easily distinguishable in a heatmap. \
-pheatmap(assay(dds_log[res_sign_pval@rownames], scale = 'row')) Presents a heatmap only containing the statistically significant matches in a regularized colorscheme. This resulted in a total of 12 genes which can be seen in figure 10 below
+`dds_log <- rlog(dds)` preforms a regularization of the dds-data obtained which will make the results more easily distinguishable in a heatmap. \
+`pheatmap(assay(dds_log[res_sign_pval@rownames], scale = 'row'))` Presents a heatmap only containing the statistically significant matches in a regularized colorscheme. This resulted in a total of 12 genes which can be seen in figure 10 below
 
 <img src="https://user-images.githubusercontent.com/82031461/119360347-cd508300-bcaa-11eb-8557-b88f9b8ba494.png" alt="HTSeq Heatmap" width="574" height="471">
 
 _Figure 10: Shows a heatmap of the results of significant genes found._
 
+### Principal Component Analysis (PCA)
 
-The output files from HTSeq were placed in a directory for use in R
+For further analysis of the results and to isualize the if there was a difference in gene expression between the forelimb and backlimb samples, a PCA was preformed. The following lines of code were added in order to visualize the PCA.
+
+`vsd <- varianceStabilizingTransformation(dds, blind=FALSE)` Changes the dds results into PCA data.\
+plotPCA(vsd) Plots the result. The resulting PCA can be seen in figure 11 below. 
+
+<img src="https://user-images.githubusercontent.com/82031461/119362792-5f598b00-bcad-11eb-9d69-ba8ddecb1d30.png" alt="PCA" width="558" height="359">
+
+_Figure 11: Shows a PCA of the outcome of the fore samples._
+
+### Biological Interpretation of the Results
+12 out of 101 genes were found in this data set to be of statistical signingicance. The 
