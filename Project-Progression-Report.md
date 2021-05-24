@@ -4,7 +4,7 @@ In this project, the goal was to recreate the results of the article _Transcript
 
 ## Preprocessing and Raw Data Quality Control
 ### Data retrieval
-The first thing that was done was to retrieve all data required for the analysis. The data required was stored beforehand on an external root system and would require a lot of storage if stored locally. Therefore, soft links were set up locally which made it possible to use the data without downloading it locally. There were four different sets of data that could be chosen by the course participants: _sel1_, _sel2_, _sel3_, and _sel4_. I choose to work with _sel4_ and hence only created soft links for that data set. There were three types of data within the set which was supposed to be downloaded. Those were WGS data (whole genome sequencing), Raw RNA sequence data and pre-trimmed RNA sequence data. The soft links were set up using `ln -s`. One example from linking the wgs data is displayed below, but the other data types were downloaded in a similar way to the `../01_quality_control`-directory. 
+The first thing that was done was to retrieve all data required for the analysis. The data required was stored beforehand on an external root system and would require a lot of storage if stored locally. Therefore, soft links were set up locally which made it possible to use the data without downloading it locally. There were four different scaffolds that could be chosen by the course participants: _sel1_, _sel2_, _sel3_, and _sel4_. I choose to work with _sel4_ and hence only created soft links for that data set. There were three types of data within the set which was supposed to be downloaded. Those were WGS data (whole genome sequencing), Raw RNA sequence data and pre-trimmed RNA sequence data. The soft links were set up using `ln -s`. One example from linking the wgs data is displayed below, but the other data types were downloaded in a similar way to the `../01_quality_control`-directory. 
 
 `ln -s /proj/g2021012/2_Eckalbar_2016/sel4/wgs_data/* /home/wieu5176/genome_analysis/genome-analysis-project/01_quality_control/wgs_data`
 
@@ -139,5 +139,22 @@ As a last measure I will discuss here, different versions of GeneMark were ran s
 After extensive trials reaching over a couple of weeks (about 24 hours of scheduled session time) the decision to skip this part and move on with a reference genome was reached along with the teaching assistants. 
 
 ## Functional Annotation
+With most of the data prepared, the next step was a functional annotation. Since the Genome Annotation did not function properly the first step was to retrieve the annotated file from the provided file library. This was done using the following command. 
+Retrieving the reference Gff file and preparing it for the expression analysis was done using the following commands:
 
+`cp /proj/g2021012/2_Eckalbar_2016/additional_data/GCF_001595765.1_Mnat.v1_genomic.gff.gz .` (While standing in the correct directory)
+
+After unzipping of the retrieved file (using `gunzip -f`) the `grep` command was used to extract only the relevant information for scaffold 4 picked initially at the start of the project (sel4). 
+
+`grep NW_015503979 GCF_001595765.1_Mnat.v1_genomic.gff > extracted_4.gff `
+
+The functional annotation was preformed using a program called _eggNOG-Mapper_. However, this software does not accept the gff-format which made an intermediate software for format transformation necessary as it reads fasta formats, and the required fasta for this analysis is a protein sequence. A software called _GFFreads_ was used. for this purpose. For this software, 2 _cores_ were allocated for 2 hours each. The two modules `bioinfo-tools` and `cufflinks` were loaded and the following script was executed. 
+
+`gffread -w gffread_output_transcripts.fa -g /home/wieu5176/genome_analysis/genome-analysis-project/\`
+`06_functional_annotation/sel4_NW_015503979.fna /home/wieu5176/genome_analysis/genome-analysis-project/\`
+`06_functional_annotation/extracted_4.gff`
+
+The -w flag specifies the what transcriptfile will be outputted, -g specifies what assembled genome will be used (`sel4_NW_015503979.fna`)and what feature file the sequences are based on (`extracted_4.gff`). 
+
+Since the output was a transcript file and not yet a protein sequence, an online software called [EMBOSS transeq](https://www.ebi.ac.uk/Tools/st/emboss_transeq/) was used. This tool had a couple of settings where the options "_6 (All six frames)_" and "_Standard Code_" were choosen. This outputted a protein fasta sequence which could be analyzed using eggNOG-mapper. 
 ## Gene Expression Analysis
